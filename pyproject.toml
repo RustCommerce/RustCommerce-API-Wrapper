@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rustcommerce"
+dynamic = ["version"]
+description = "Python client for the RustCommerce API, built at run time from the server's OpenAPI description."
+readme = "README.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.11"
+dependencies = [
+    "cryptography>=43",
+    "filelock>=3.16",
+    "httpx>=0.27",
+    "platformdirs>=4",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Documentation = "https://rustcommerce.github.io/RustCommerce-API-Wrapper/"
+Repository = "https://github.com/RustCommerce/RustCommerce-API-Wrapper"
+Changelog = "https://github.com/RustCommerce/RustCommerce-API-Wrapper/blob/main/CHANGELOG.md"
+Issues = "https://github.com/RustCommerce/RustCommerce-API-Wrapper/issues"
+
+[project.optional-dependencies]
+keyring = ["keyring>=25"]
+
+[project.scripts]
+rustcommerce = "rustcommerce.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=1.11", "pytest>=8", "ruff>=0.6", "keyring>=25"]
+
+[tool.hatch.version]
+path = "src/rustcommerce/_version.py"
+
+# Only what a user needs: no release tooling, no test data.
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/examples", "/README.md", "/SECURITY.md", "/CHANGELOG.md", "/LICENSE"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rustcommerce"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# Copied as is from the RustCommerce repository, to stay easy to update.
+extend-exclude = ["scripts/docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+"examples/**" = ["N999"]
+
+[tool.mypy]
+strict = true
+packages = ["rustcommerce"]
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["e2e: needs a running RustCommerce server (see README)"]

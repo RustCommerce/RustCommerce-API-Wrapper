@@ -1,0 +1,15 @@
+[book]
+title = "RustCommerce Python client"
+description = "Documentation of the Python client for the RustCommerce API"
+authors = ["RustCommerce contributors"]
+language = "en"
+src = "docs"
+
+[output.html]
+additional-js = ["docs/assets/lang-switcher.js"]
+git-repository-url = "https://github.com/RustCommerce/RustCommerce-API-Wrapper"
+edit-url-template = "https://github.com/RustCommerce/RustCommerce-API-Wrapper/edit/main/{path}"
+
+# Translations: gettext .po files in po/, see docs/contributing-docs.md
+[preprocessor.gettext]
+after = ["links"]

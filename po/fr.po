@@ -1,0 +1,558 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: RustCommerce Python client\n"
+"POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2026-12-11T00:03:17+01:00\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Summary"
+msgstr "Sommaire"
+
+msgid "Introduction"
+msgstr "Introduction"
+
+msgid "Getting started"
+msgstr "Premiers pas"
+
+msgid "Signing in"
+msgstr "Se connecter"
+
+msgid "Calling the API"
+msgstr "Appeler l'API"
+
+msgid "Errors and safety"
+msgstr "Erreurs et sécurité"
+
+msgid "Command line and editor support"
+msgstr "Ligne de commande et éditeur"
+
+msgid "Project"
+msgstr "Projet"
+
+msgid "Architecture decisions"
+msgstr "Décisions d'architecture"
+
+msgid "Security"
+msgstr "Sécurité"
+
+msgid "Releasing"
+msgstr "Publier une version"
+
+msgid "Contributing to the docs"
+msgstr "Contribuer à la documentation"
+
+msgid "`rustcommerce` is a Python client for the RustCommerce API."
+msgstr "`rustcommerce` est un client Python de l'API RustCommerce."
+
+msgid "It does not ship a list of endpoints. When it runs, it reads the server's OpenAPI description and offers what that description names, so a new endpoint of the server is usable with no new release of the library. `rcom`, the command-line client of RustCommerce, works the same way."
+msgstr "Il n'embarque pas de liste de points d'accès. À l'exécution, il lit la description OpenAPI du serveur et propose ce qu'elle nomme : un nouveau point d'accès du serveur est donc utilisable sans nouvelle version de la bibliothèque. `rcom`, le client en ligne de commande de RustCommerce, fonctionne de la même façon."
+
+msgid "Two clients with the same surface: `Client` and `AsyncClient`."
+msgstr "Deux clients à la même surface : `Client` et `AsyncClient`."
+
+msgid "Two kinds of account: a robot, or a person who approves the client."
+msgstr "Deux types de compte : un robot, ou une personne qui approuve le client."
+
+msgid "Safe by default: verified TLS, idempotency keys, bounded retries."
+msgstr "Sûr par défaut : TLS vérifié, clés d'idempotence, nouveaux essais bornés."
+
+msgid "The changes of each version are listed in the [changelog](https://github.com/RustCommerce/RustCommerce-API-Wrapper/blob/main/CHANGELOG.md)."
+msgstr "Les changements de chaque version sont listés dans le [journal des changements](https://github.com/RustCommerce/RustCommerce-API-Wrapper/blob/main/CHANGELOG.md)."
+
+msgid "Install"
+msgstr "Installer"
+
+msgid "Python 3.11 or later."
+msgstr "Python 3.11 ou plus récent."
+
+msgid "To sign in with your own account, add the keyring extra:"
+msgstr "Pour vous connecter avec votre propre compte, ajoutez l'extra du trousseau :"
+
+msgid "\"rustcommerce[keyring]\""
+msgstr "\"rustcommerce[keyring]\""
+
+msgid "First call"
+msgstr "Premier appel"
+
+msgid "A robot account is the usual way for a program. Make its key, register the public part on a robot in the back-office, and have it approved:"
+msgstr "Un compte robot est la voie habituelle pour un programme. Créez sa clé, enregistrez la partie publique sur un robot dans le back-office et faites-la approuver :"
+
+msgid "Then give the client the address of the server and the robot:"
+msgstr "Donnez ensuite au client l'adresse du serveur et le robot :"
+
+msgid "https://shop.example.com"
+msgstr "https://shop.example.com"
+
+msgid "..."
+msgstr "..."
+
+msgid "robot.key"
+msgstr "robot.key"
+
+msgid "The address must be exactly the public address of the server: the robot's signature names it."
+msgstr "L'adresse doit être exactement l'adresse publique du serveur : la signature du robot la nomme."
+
+msgid "Examples"
+msgstr "Exemples"
+
+msgid "Runnable programs are in the [examples directory](https://github.com/RustCommerce/RustCommerce-API-Wrapper/tree/main/examples). Try those that write on a test or sandbox server first."
+msgstr "Des programmes prêts à lancer sont dans le [répertoire des exemples](https://github.com/RustCommerce/RustCommerce-API-Wrapper/tree/main/examples). Essayez d'abord ceux qui écrivent sur un serveur de test ou un bac à sable."
+
+msgid "Robot account"
+msgstr "Compte robot"
+
+msgid "`RobotAuth` signs with an Ed25519 key. It asks for a token that lives five minutes, binds it to the key with DPoP, signs every request anew and renews the token before it ends. The key never leaves your program."
+msgstr "`RobotAuth` signe avec une clé Ed25519. Il demande un jeton qui vit cinq minutes, le lie à la clé avec DPoP, signe à neuf chaque requête et renouvelle le jeton avant sa fin. La clé ne quitte jamais votre programme."
+
+msgid "# or RobotAuth.from_env()\n"
+msgstr "# ou RobotAuth.from_env()\n"
+
+msgid "`private_key` is the content of the key file, or a PEM key. A robot only sees the operations its scopes open, and the server may restrict the addresses it calls from."
+msgstr "`private_key` est le contenu du fichier de clé, ou une clé PEM. Un robot ne voit que les opérations que ses portées ouvrent, et le serveur peut restreindre les adresses depuis lesquelles il appelle."
+
+msgid "Your own account"
+msgstr "Votre propre compte"
+
+msgid "Sign in once from the command line, then approve the code in the back-office:"
+msgstr "Connectez-vous une fois depuis la ligne de commande, puis approuvez le code dans le back-office :"
+
+msgid "\"https://shop.example.com\""
+msgstr "\"https://shop.example.com\""
+
+msgid "The server must have device sign-in turned on. The session is kept in the keyring of the operating system, apart from the one of `rcom`. `rustcommerce logout` ends it."
+msgstr "La connexion par appareil doit être activée sur le serveur. La session est gardée dans le trousseau du système d'exploitation, à part de celle de `rcom`. `rustcommerce logout` y met fin."
+
+msgid "`MemoryStore` keeps a session for the life of the program only."
+msgstr "`MemoryStore` ne garde une session que le temps du programme."
+
+msgid "Who is calling"
+msgstr "Qui appelle"
+
+msgid "`rc.whoami()` works for both kinds of account: a robot gets `robot_id` and `scopes`, a person their profile."
+msgstr "`rc.whoami()` fonctionne pour les deux types de compte : un robot obtient `robot_id` et `scopes`, une personne son profil."
+
+msgid "Names"
+msgstr "Les noms"
+
+msgid "A call is `rc.<resource>.<verb>()`. The names come from the description, so they are those of the server you talk to:"
+msgstr "Un appel s'écrit `rc.<resource>.<verb>()`. Les noms viennent de la description : ce sont donc ceux du serveur auquel vous parlez :"
+
+msgid "# your own orders\n"
+msgstr "# vos propres commandes\n"
+
+msgid "# the shop's orders\n"
+msgstr "# les commandes de la boutique\n"
+
+msgid "# a robot's\n"
+msgstr "# celles d'un robot\n"
+
+msgid "`rustcommerce describe` lists them, and `help(rc.products.get)` explains one. A dash becomes an underscore, and a Python keyword gets a trailing one."
+msgstr "`rustcommerce describe` les liste, et `help(rc.products.get)` en explique une. Un tiret devient un tiret bas, et un mot-clé de Python en reçoit un à la fin."
+
+msgid "Arguments"
+msgstr "Les arguments"
+
+msgid "Parameters of the path are positional."
+msgstr "Les paramètres du chemin sont positionnels."
+
+msgid "Query parameters, body fields and headers are keyword arguments."
+msgstr "Les paramètres de requête, les champs du corps et les en-têtes sont des arguments nommés."
+
+msgid "`json_body=` sends a body as it is."
+msgstr "`json_body=` envoie un corps tel quel."
+
+msgid "`idempotency_key=` and `timeout=` apply to any call."
+msgstr "`idempotency_key=` et `timeout=` valent pour tout appel."
+
+msgid "A SKU or a reference works where an identifier is expected, when the server says how to look it up:"
+msgstr "Un SKU ou une référence convient là où un identifiant est attendu, quand le serveur dit comment le retrouver :"
+
+msgid "\"SKU-42\""
+msgstr "\"SKU-42\""
+
+msgid "A change names the version it was based on:"
+msgstr "Une modification nomme la version sur laquelle elle s'appuie :"
+
+msgid "\"New name\""
+msgstr "\"New name\""
+
+msgid "Results"
+msgstr "Les résultats"
+
+msgid "An answer is a `Record`: a dictionary whose fields are also attributes. A field named like a dictionary method, such as `items`, is only reachable with brackets. Decimal numbers are read as `Decimal` and sent back as exact numbers, never through `float`."
+msgstr "Une réponse est un `Record` : un dictionnaire dont les champs sont aussi des attributs. Un champ nommé comme une méthode de dictionnaire, tel que `items`, n'est accessible qu'avec des crochets. Les nombres décimaux sont lus en `Decimal` et renvoyés comme nombres exacts, sans jamais passer par `float`."
+
+msgid "Lists"
+msgstr "Les listes"
+
+msgid "A paginated list returns a `Page`. Iterating over it reads the following pages as needed:"
+msgstr "Une liste paginée renvoie une `Page`. La parcourir lit les pages suivantes au fil des besoins :"
+
+msgid "Giving `page=` asks for that page only."
+msgstr "Passer `page=` ne demande que cette page."
+
+msgid "Files"
+msgstr "Les fichiers"
+
+msgid "Pass a `pathlib.Path`, bytes or a binary file object, 25 MiB at most:"
+msgstr "Passez un `pathlib.Path`, des octets ou un fichier ouvert en binaire, 25 Mio au plus :"
+
+msgid "\"mug.png\""
+msgstr "\"mug.png\""
+
+msgid "A file the server returns is a `Download`. `download.save(\"exports/\")` writes it under a safe name and never replaces a file unless you ask."
+msgstr "Un fichier renvoyé par le serveur est un `Download`. `download.save(\"exports/\")` l'écrit sous un nom sûr et ne remplace jamais un fichier sans que vous le demandiez."
+
+msgid "Asynchronous client"
+msgstr "Client asynchrone"
+
+msgid "`AsyncClient` has the same surface:"
+msgstr "`AsyncClient` a la même surface :"
+
+msgid "Anything else"
+msgstr "Tout le reste"
+
+msgid "`rc.request(\"GET\", \"/api/v1/...\")` calls any route under `/api/v1`."
+msgstr "`rc.request(\"GET\", \"/api/v1/...\")` appelle n'importe quelle route sous `/api/v1`."
+
+msgid "The API description"
+msgstr "La description de l'API"
+
+msgid "It is cached for 24 hours per server and account, then checked with the server. A cached copy is used when the server cannot be reached, never after a refusal. A name that is not found triggers one refresh, and `rc.refresh_spec()` forces one. `Client(spec=\"openapi.json\")` reads it from a file instead."
+msgstr "Elle est mise en cache 24 heures par serveur et par compte, puis vérifiée auprès du serveur. La copie en cache sert quand le serveur est injoignable, jamais après un refus. Un nom introuvable déclenche un rafraîchissement, et `rc.refresh_spec()` en force un. `Client(spec=\"openapi.json\")` la lit plutôt dans un fichier."
+
+msgid "Exceptions"
+msgstr "Les exceptions"
+
+msgid "Every refusal of the server is an `ApiError` with `status`, `code`, `title`, `detail`, `retry_after` and `request_id`."
+msgstr "Tout refus du serveur est une `ApiError` avec `status`, `code`, `title`, `detail`, `retry_after` et `request_id`."
+
+msgid "Exception"
+msgstr "Exception"
+
+msgid "Status"
+msgstr "Statut"
+
+msgid "`AuthError`"
+msgstr "`AuthError`"
+
+msgid "401"
+msgstr "401"
+
+msgid "`PermissionDenied`"
+msgstr "`PermissionDenied`"
+
+msgid "403"
+msgstr "403"
+
+msgid "`NotFound`"
+msgstr "`NotFound`"
+
+msgid "404"
+msgstr "404"
+
+msgid "`Conflict`"
+msgstr "`Conflict`"
+
+msgid "409, 412, 428"
+msgstr "409, 412, 428"
+
+msgid "`ValidationError`"
+msgstr "`ValidationError`"
+
+msgid "400, 413, 415, 422"
+msgstr "400, 413, 415, 422"
+
+msgid "`RateLimited`"
+msgstr "`RateLimited`"
+
+msgid "429"
+msgstr "429"
+
+msgid "`ServerError`"
+msgstr "`ServerError`"
+
+msgid "5xx"
+msgstr "5xx"
+
+msgid "Without an answer, you get a `TransportError`. A name your account does not have raises `UnknownOperation`, and a misspelt argument raises `TypeError` before anything is sent."
+msgstr "Sans réponse, vous obtenez une `TransportError`. Un nom que votre compte n'a pas lève `UnknownOperation`, et un argument mal orthographié lève `TypeError` avant tout envoi."
+
+msgid "Retries"
+msgstr "Les nouveaux essais"
+
+msgid "Three attempts. `429` is always retried. `502`, `503`, `504` and network failures are only retried for reads and for requests that carry an idempotency key. Uploads are never retried."
+msgstr "Trois essais. `429` est toujours réessayé. `502`, `503`, `504` et les pannes réseau ne le sont que pour les lectures et pour les requêtes qui portent une clé d'idempotence. Les envois de fichiers ne sont jamais réessayés."
+
+msgid "Idempotency"
+msgstr "Idempotence"
+
+msgid "`POST`, `PATCH` and `DELETE` get an `Idempotency-Key`, the same for every attempt of one call. Pass your own to make a retry of your program safe too."
+msgstr "`POST`, `PATCH` et `DELETE` reçoivent une `Idempotency-Key`, la même pour tous les essais d'un appel. Passez la vôtre pour que la reprise de votre programme soit sûre elle aussi."
+
+msgid "Protected client"
+msgstr "Client protégé"
+
+msgid "`Client(protected=True)` refuses every change outside a block that allows it:"
+msgstr "`Client(protected=True)` refuse toute modification hors d'un bloc qui l'autorise :"
+
+msgid "Deprecated operations"
+msgstr "Opérations dépréciées"
+
+msgid "When the server announces that an operation is going away, the client emits an `ApiDeprecationWarning` with the end date when there is one."
+msgstr "Quand le serveur annonce qu'une opération va disparaître, le client émet un `ApiDeprecationWarning`, avec la date de fin quand il y en a une."
+
+msgid "Command line"
+msgstr "Ligne de commande"
+
+msgid "Command"
+msgstr "Commande"
+
+msgid "What it does"
+msgstr "Ce qu'elle fait"
+
+msgid "`rustcommerce login`"
+msgstr "`rustcommerce login`"
+
+msgid "Signs in with your own account"
+msgstr "Connecte avec votre propre compte"
+
+msgid "`rustcommerce logout`"
+msgstr "`rustcommerce logout`"
+
+msgid "Ends that session"
+msgstr "Met fin à cette session"
+
+msgid "`rustcommerce keygen`"
+msgstr "`rustcommerce keygen`"
+
+msgid "Makes a robot key pair"
+msgstr "Crée la paire de clés d'un robot"
+
+msgid "`rustcommerce describe`"
+msgstr "`rustcommerce describe`"
+
+msgid "Lists the operations, or explains one"
+msgstr "Liste les opérations, ou en explique une"
+
+msgid "`rustcommerce stubs`"
+msgstr "`rustcommerce stubs`"
+
+msgid "Generates types for your editor"
+msgstr "Génère des types pour votre éditeur"
+
+msgid "`--url` gives the server, otherwise `RUSTCOMMERCE_URL` does."
+msgstr "`--url` donne le serveur, sinon c'est `RUSTCOMMERCE_URL`."
+
+msgid "Editor completion"
+msgstr "Complétion dans l'éditeur"
+
+msgid "The library resolves names while it runs, so an editor cannot know them. You can generate types from your server:"
+msgstr "La bibliothèque résout les noms à l'exécution : un éditeur ne peut donc pas les connaître. Vous pouvez générer les types depuis votre serveur :"
+
+msgid "# with typings/ on your path\n"
+msgstr "# avec typings/ dans votre chemin\n"
+
+msgid "Nothing depends on these files while the program runs. Generate them again when the server changes."
+msgstr "Rien ne dépend de ces fichiers pendant que le programme s'exécute. Régénérez-les quand le serveur change."
+
+msgid "ADR 0001 — A Python client built from the API description"
+msgstr "ADR 0001 — Un client Python construit depuis la description de l'API"
+
+msgid "Status: accepted. Context: integrators and operators need to drive RustCommerce from Python. The platform changes often, and its command-line client, `rcom`, already builds its commands from the API description. A Python library with one hand-written method per endpoint would always lag behind the server."
+msgstr "Statut : accepté. Contexte : les intégrateurs et les exploitants ont besoin de piloter RustCommerce depuis Python. La plateforme change souvent, et son client en ligne de commande, `rcom`, construit déjà ses commandes depuis la description de l'API. Une bibliothèque Python avec une méthode écrite à la main par point d'accès serait toujours en retard sur le serveur."
+
+msgid "Decisions"
+msgstr "Décisions"
+
+msgid "**Read the description while running.** The client offers what `GET /api/v1/spec` names, through the `x-rcom-resource`, `x-rcom-verb` and `x-rcom-lookup` extensions. A new endpoint needs no release. The description is read as data: its size and the depth of its references are bounded, paths outside `/api/v1/` are refused, and its `servers` are ignored."
+msgstr "**Lire la description à l'exécution.** Le client propose ce que `GET /api/v1/spec` nomme, grâce aux extensions `x-rcom-resource`, `x-rcom-verb` et `x-rcom-lookup`. Un nouveau point d'accès ne demande aucune version. La description est lue comme une donnée : sa taille et la profondeur de ses références sont bornées, les chemins hors de `/api/v1/` sont refusés, et ses `servers` sont ignorés."
+
+msgid "**Pure Python.** Binding the Rust engine of `rcom` would remove duplicated logic, but would need compiled packages for each platform and would depend on internal crates. The logic is small enough to write again, and the server was changed so that there is less of it to share: it publishes a unique name for every operation and describes the parts of every upload."
+msgstr "**Python pur.** Lier le moteur Rust de `rcom` supprimerait la logique dupliquée, mais demanderait des paquets compilés pour chaque plateforme et dépendrait de crates internes. La logique est assez petite pour être réécrite, et le serveur a été modifié pour qu'il y en ait moins à partager : il publie un nom unique pour chaque opération et décrit les parties de chaque envoi de fichier."
+
+msgid "**One engine, two clients.** Signing, retries, renewal and paging are written once, as generators that ask for input and output. `Client` and `AsyncClient` only differ in how they answer."
+msgstr "**Un moteur, deux clients.** La signature, les nouveaux essais, le renouvellement et la pagination sont écrits une seule fois, sous forme de générateurs qui demandent leurs entrées-sorties. `Client` et `AsyncClient` ne diffèrent que par leur façon de répondre."
+
+msgid "**Names are decided by the server.** The library never invents a name. A name claimed by two routes is not offered: a call must never reach the wrong route."
+msgstr "**Les noms sont décidés par le serveur.** La bibliothèque n'invente jamais un nom. Un nom revendiqué par deux routes n'est pas proposé : un appel ne doit jamais atteindre la mauvaise route."
+
+msgid "**Two kinds of account, no API key.** A robot signs a client assertion and proves possession of its key with DPoP. A person approves the client with the device authorization grant, under the client id `rustcommerce-python`, and the refresh token is kept in the keyring apart from the one of `rcom`: two programs spending the same single-use token would end the session."
+msgstr "**Deux types de compte, aucune clé d'API.** Un robot signe une assertion de client et prouve la possession de sa clé avec DPoP. Une personne approuve le client par le « device authorization grant », sous l'identifiant `rustcommerce-python`, et le jeton de rafraîchissement est gardé dans le trousseau à part de celui de `rcom` : deux programmes dépensant le même jeton à usage unique mettraient fin à la session."
+
+msgid "**Dynamic first, types optional.** Responses are dictionaries with attribute access. Type stubs can be generated for an editor. Validating models built while running were considered too fragile."
+msgstr "**Dynamique d'abord, types facultatifs.** Les réponses sont des dictionnaires à accès par attribut. Des fichiers de types peuvent être générés pour un éditeur. Des modèles validants construits à l'exécution ont été jugés trop fragiles."
+
+msgid "Consequences"
+msgstr "Conséquences"
+
+msgid "An editor knows nothing about operations until stubs are generated."
+msgstr "Un éditeur ne sait rien des opérations tant que les types ne sont pas générés."
+
+msgid "A mistake in a name is found while running, not before."
+msgstr "Une erreur dans un nom se découvre à l'exécution, pas avant."
+
+msgid "The first call may download the description, which is then cached."
+msgstr "Le premier appel peut télécharger la description, ensuite mise en cache."
+
+msgid "Renaming an operation on the server breaks the programs that use it: it is a breaking change of the API."
+msgstr "Renommer une opération sur le serveur casse les programmes qui l'utilisent : c'est un changement cassant de l'API."
+
+msgid "Reporting a vulnerability"
+msgstr "Signaler une vulnérabilité"
+
+msgid "Please report it privately through the repository's security advisories, not in a public issue."
+msgstr "Signalez-la en privé par les avis de sécurité du dépôt, pas dans un ticket public."
+
+msgid "What the client does"
+msgstr "Ce que fait le client"
+
+msgid "Treats the API description as untrusted data: bounded size and reference depth, paths under `/api/v1/` only, `servers` ignored."
+msgstr "Traite la description de l'API comme une donnée non fiable : taille et profondeur de références bornées, chemins sous `/api/v1/` uniquement, `servers` ignoré."
+
+msgid "Sends credentials only to the configured address, over verified TLS."
+msgstr "N'envoie les identifiants qu'à l'adresse configurée, sur un TLS vérifié."
+
+msgid "Keeps robot tokens in memory; stores a person's refresh token in the OS keyring, apart from `rcom`'s."
+msgstr "Garde les jetons de robot en mémoire ; range le jeton de rafraîchissement d'une personne dans le trousseau du système, à part de celui de `rcom`."
+
+msgid "Keeps secrets out of `repr`, exceptions and the cache."
+msgstr "Tient les secrets hors de `repr`, des exceptions et du cache."
+
+msgid "Your part"
+msgstr "Votre part"
+
+msgid "Protect the robot key file. File permissions set by `keygen` do not apply on Windows."
+msgstr "Protégez le fichier de clé du robot. Les droits de fichier posés par `keygen` ne s'appliquent pas sous Windows."
+
+msgid "Give a robot only the scopes it needs."
+msgstr "Ne donnez à un robot que les portées dont il a besoin."
+
+msgid "A release is started by hand and does everything else: the version number comes from the commit messages, then the changelog, the tag, the GitHub release and PyPI."
+msgstr "Une version se lance à la main et fait tout le reste : le numéro vient des messages de commit, puis le journal des changements, le tag, la version GitHub et PyPI."
+
+msgid "One-time setup"
+msgstr "Mise en place, une seule fois"
+
+msgid "**PyPI** (Account > Publishing > \"Add a pending publisher\"):"
+msgstr "**PyPI** (Account > Publishing > \"Add a pending publisher\") :"
+
+msgid "Field"
+msgstr "Champ"
+
+msgid "Value"
+msgstr "Valeur"
+
+msgid "PyPI project name"
+msgstr "Nom du projet PyPI"
+
+msgid "`rustcommerce`"
+msgstr "`rustcommerce`"
+
+msgid "Owner"
+msgstr "Propriétaire"
+
+msgid "`RustCommerce`"
+msgstr "`RustCommerce`"
+
+msgid "Repository"
+msgstr "Dépôt"
+
+msgid "`RustCommerce-API-Wrapper`"
+msgstr "`RustCommerce-API-Wrapper`"
+
+msgid "Workflow"
+msgstr "Workflow"
+
+msgid "`release.yml`"
+msgstr "`release.yml`"
+
+msgid "Environment"
+msgstr "Environnement"
+
+msgid "`pypi`"
+msgstr "`pypi`"
+
+msgid "No API token is needed or stored. A pending publisher does not reserve the name: the first release claims it."
+msgstr "Aucun jeton d'API n'est nécessaire ni stocké. Un éditeur en attente ne réserve pas le nom : la première version le prend."
+
+msgid "**GitHub** (Settings > Environments): create `pypi`, restrict it to `main`, and require a reviewer if publishing should wait for an approval."
+msgstr "**GitHub** (Settings > Environments) : créez `pypi`, limitez-le à `main`, et exigez un relecteur si la publication doit attendre une approbation."
+
+msgid "If `main` is protected, let GitHub Actions push the release commit."
+msgstr "Si `main` est protégée, laissez GitHub Actions pousser le commit de version."
+
+msgid "Commit messages"
+msgstr "Messages de commit"
+
+msgid "[Conventional Commits](https://www.conventionalcommits.org/) decide the next version:"
+msgstr "Les [Conventional Commits](https://www.conventionalcommits.org/) décident de la version suivante :"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Release"
+msgstr "Version"
+
+msgid "`fix: ...`, `perf: ...`"
+msgstr "`fix: ...`, `perf: ...`"
+
+msgid "patch (1.0.1)"
+msgstr "corrective (1.0.1)"
+
+msgid "`feat: ...`"
+msgstr "`feat: ...`"
+
+msgid "minor (1.1.0)"
+msgstr "mineure (1.1.0)"
+
+msgid "`feat!: ...` or a `BREAKING CHANGE:` footer"
+msgstr "`feat!: ...` ou un pied `BREAKING CHANGE:`"
+
+msgid "major (2.0.0)"
+msgstr "majeure (2.0.0)"
+
+msgid "`docs:`, `test:`, `chore:`, `ci:`"
+msgstr "`docs:`, `test:`, `chore:`, `ci:`"
+
+msgid "none"
+msgstr "aucune"
+
+msgid "The first release is **1.0.0**, whatever `_version.py` says: semantic-release starts there. To start lower, tag the starting point first (`git tag v0.1.0 <commit> && git push --tags`)."
+msgstr "La première version est **1.0.0**, quoi que dise `_version.py` : semantic-release commence là. Pour partir plus bas, posez d'abord un tag sur le point de départ (`git tag v0.1.0 <commit> && git push --tags`)."
+
+msgid "GitHub > Actions > **release** > Run workflow, on `main`. Tick **dry run** to only see the next version."
+msgstr "GitHub > Actions > **release** > Run workflow, sur `main`. Cochez **dry run** pour voir seulement la version suivante."
+
+msgid "The jobs run in order: checks, then version, changelog, tag and GitHub release, then publication to PyPI."
+msgstr "Les jobs s'enchaînent : les contrôles, puis la version, le journal des changements, le tag et la version GitHub, puis la publication sur PyPI."
+
+msgid "If only the publication fails, re-run the **failed job** (not the whole workflow): the tag already exists and the built files are kept with the run."
+msgstr "Si seule la publication échoue, relancez le **job en échec** (pas tout le workflow) : le tag existe déjà et les fichiers construits sont conservés avec l'exécution."
+
+msgid "The documentation is written in English, in `docs/`. Other languages are gettext translations in `po/<lang>.po`, never a copy of the Markdown."
+msgstr "La documentation est rédigée en anglais, dans `docs/`. Les autres langues sont des traductions gettext dans `po/<lang>.po`, jamais une copie du Markdown."
+
+msgid "After editing `docs/`, `SECURITY.md` or `RELEASING.md`:"
+msgstr "Après avoir modifié `docs/`, `SECURITY.md` ou `RELEASING.md` :"
+
+msgid "Translate the new and changed messages in `po/fr.po`, then check and build:"
+msgstr "Traduisez les messages nouveaux ou modifiés dans `po/fr.po`, puis vérifiez et construisez :"
+
+msgid "The check fails on a missing or outdated translation, and on inline code, link targets, heading identifiers or code blocks that differ from the English source. The tools and their versions are listed in `scripts/docs/tools.versions`; `scripts/docs/i18n.sh install-tools` installs mdBook and its helpers."
+msgstr "La vérification échoue sur une traduction absente ou périmée, et sur du code en ligne, des cibles de liens, des identifiants de titres ou des blocs de code qui diffèrent de la source anglaise. Les outils et leurs versions sont listés dans `scripts/docs/tools.versions` ; `scripts/docs/i18n.sh install-tools` installe mdBook et ses extensions."
+
+msgid "Publication"
+msgstr "Publication"
+
+msgid "The `pages` workflow publishes the site to GitHub Pages when the documentation changes on `main`; it can also be run by hand. It needs, once, `Settings > Pages > Source: GitHub Actions`."
+msgstr "Le workflow `pages` publie le site sur GitHub Pages quand la documentation change sur `main` ; il peut aussi être lancé à la main. Il demande, une seule fois, `Settings > Pages > Source: GitHub Actions`."
+
+msgid "The pages are built in `book/`. The changelog is not translated: it is written from the commit messages."
+msgstr "Les pages sont construites dans `book/`. Le journal des changements n'est pas traduit : il est rédigé depuis les messages de commit."
