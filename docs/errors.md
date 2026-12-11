@@ -18,6 +18,20 @@ Every refusal of the server is an `ApiError` with `status`, `code`, `title`, `de
 Without an answer, you get a `TransportError`. A name your account does not have raises
 `UnknownOperation`, and a misspelt argument raises `TypeError` before anything is sent.
 
+## Certificates {#certificates}
+
+The certificate of the server is always verified, and cannot be switched off. A private
+authority is added with `ca_file=` (`--ca-file` on the command line).
+
+Python 3.13 and later also check that certificates are well formed. An old authority that
+lacks the `keyCertSign` key usage then fails, and the error says so. The best fix is to issue
+the authority again. Otherwise `strict_tls=False` (`--no-strict-tls`) relaxes only that check:
+the chain, the dates and the name of the server are still verified.
+
+```python
+Client(url, ca_file="ca.pem", strict_tls=False)
+```
+
 ## Retries {#retries}
 
 Three attempts. `429` is always retried. `502`, `503`, `504` and network failures are only

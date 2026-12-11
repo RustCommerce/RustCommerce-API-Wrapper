@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import asyncio
 import json
+import socket
+import ssl
 from collections.abc import Callable
 from decimal import Decimal
 from pathlib import Path
@@ -21,6 +23,7 @@ from rustcommerce import (
     RobotAuth,
     SessionAuth,
     SpecError,
+    TransportError,
     UnknownOperation,
     UsageError,
     ValidationError,
@@ -181,6 +184,40 @@ def test_money_goes_back_as_the_exact_number(tmp_path: Path) -> None:
     with client(handle, tmp_path) as rc:
         rc.products.create(name="x", net_prices={"default": Decimal("12345678901234.5600")})
     assert b'"default": 12345678901234.5600' in seen[0].content
+
+
+def test_strict_certificate_checks_can_be_relaxed_and_nothing_else() -> None:
+    from rustcommerce.client import _verify
+
+    relaxed, normal = _verify(None, strict=False), _verify(None)
+    assert not relaxed.verify_flags & ssl.VERIFY_X509_STRICT
+    assert normal.verify_flags == ssl.create_default_context().verify_flags
+    assert relaxed.verify_mode == ssl.CERT_REQUIRED and relaxed.check_hostname
+
+
+def _strict_failure() -> ssl.SSLCertVerificationError:
+    failure = ssl.SSLCertVerificationError(1, "x")
+    failure.verify_message = "Path length given without key usage keyCertSign"
+    return failure
+
+
+@pytest.mark.parametrize(
+    ("cause", "said"),
+    [
+        (ssl.SSLCertVerificationError(1, "x"), "certificate is not accepted"),
+        (_strict_failure(), "keyCertSign key usage"),
+        (socket.gaierror(11001, "no such host"), "cannot be resolved"),
+        (ConnectionRefusedError(), "refused the connection"),
+        (TimeoutError(), "did not answer in time"),
+    ],
+)
+def test_a_network_failure_says_why(tmp_path: Path, cause: OSError, said: str) -> None:
+    def handle(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("failed") from cause
+
+    with client(handle, tmp_path) as rc, pytest.raises(TransportError, match=said) as caught:
+        rc.request("GET", "/api/v1/products")
+    assert URL not in str(caught.value), "the address is not repeated"
 
 
 def test_a_problem_document_becomes_an_exception(tmp_path: Path) -> None:

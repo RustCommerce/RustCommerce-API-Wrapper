@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+import socket
 import ssl
 import threading
 import time
@@ -29,11 +30,15 @@ DEFAULT_TIMEOUT = httpx.Timeout(30.0, connect=10.0)
 USER_AGENT = f"rustcommerce-python/{__version__}"
 
 
-def _verify(ca_file: str | Path | None) -> ssl.SSLContext:
+def _verify(ca_file: str | Path | None, strict: bool = True) -> ssl.SSLContext:
     """TLS verification cannot be switched off; a private authority can be added."""
     context = ssl.create_default_context()
     if ca_file is not None:
         context.load_verify_locations(cafile=str(ca_file))
+    if not strict:
+        # Python 3.13 checks that certificates are well formed (RFC 5280). Only that is
+        # relaxed: the chain, the dates and the server's name are still verified.
+        context.verify_flags &= ~ssl.VERIFY_X509_STRICT
     return context
 
 
@@ -63,6 +68,36 @@ def _arguments(core: Core, request: Request, timeout: float | None) -> dict[str,
     if timeout is not None:
         arguments["timeout"] = timeout
     return arguments
+
+
+def _failure(error: httpx.HTTPError) -> TransportError:
+    """Says *why* a request got no answer, without quoting the address or anything sent."""
+    causes: list[BaseException] = []
+    seen: BaseException | None = error
+    while seen is not None and seen not in causes:
+        causes.append(seen)
+        seen = seen.__cause__ or seen.__context__
+    for cause in causes:
+        if isinstance(cause, ssl.SSLCertVerificationError):
+            detail = getattr(cause, "verify_message", None) or "verification failed"
+            if "key usage" in detail:
+                # Python 3.13 checks certificates strictly: an old authority can fail.
+                advice = (
+                    "the authority's certificate lacks the keyCertSign key usage: "
+                    "issue it again with it, or relax that check (strict_tls=False)"
+                )
+            else:
+                advice = "if its authority is private, give it with ca_file="
+            return TransportError(f"the server's certificate is not accepted ({detail}); {advice}")
+        if isinstance(cause, socket.gaierror):
+            return TransportError("the server's name cannot be resolved")
+        if isinstance(cause, ConnectionRefusedError):
+            return TransportError("the server refused the connection")
+        if isinstance(cause, TimeoutError | httpx.TimeoutException):
+            return TransportError("the server did not answer in time")
+        if isinstance(cause, ssl.SSLError):
+            return TransportError(f"the secure connection failed ({cause.reason or 'TLS'})")
+    return TransportError(f"the request failed ({type(error).__name__})")
 
 
 def _too_large() -> TransportError:
@@ -198,6 +233,7 @@ class Client:
         storefront_id: object | None = None,
         protected: bool = False,
         ca_file: str | Path | None = None,
+        strict_tls: bool = True,
         timeout: float | httpx.Timeout = DEFAULT_TIMEOUT,
         cache_dir: str | Path | None = None,
         transport: httpx.BaseTransport | None = None,
@@ -212,7 +248,7 @@ class Client:
         )
         self._lock = threading.RLock()
         self._http = httpx.Client(
-            verify=_verify(ca_file),
+            verify=_verify(ca_file, strict_tls),
             timeout=timeout,
             follow_redirects=False,
             transport=transport,
@@ -307,7 +343,7 @@ class Client:
                 return Response(response.status_code, headers, bytes(content))
         except httpx.HTTPError as error:
             # Only the kind of failure: the message could quote a URL with its query.
-            raise TransportError(f"the request failed ({type(error).__name__})") from error
+            raise _failure(error) from error
 
     def _run(self, flow: Flow[T]) -> T:
         value: Any = None
@@ -482,6 +518,7 @@ class AsyncClient:
         storefront_id: object | None = None,
         protected: bool = False,
         ca_file: str | Path | None = None,
+        strict_tls: bool = True,
         timeout: float | httpx.Timeout = DEFAULT_TIMEOUT,
         cache_dir: str | Path | None = None,
         transport: httpx.AsyncBaseTransport | None = None,
@@ -496,7 +533,7 @@ class AsyncClient:
         )
         self._lock = asyncio.Lock()
         self._http = httpx.AsyncClient(
-            verify=_verify(ca_file),
+            verify=_verify(ca_file, strict_tls),
             timeout=timeout,
             follow_redirects=False,
             transport=transport,
@@ -562,7 +599,7 @@ class AsyncClient:
                 headers = {k.lower(): v for k, v in response.headers.items()}
                 return Response(response.status_code, headers, bytes(content))
         except httpx.HTTPError as error:
-            raise TransportError(f"the request failed ({type(error).__name__})") from error
+            raise _failure(error) from error
 
     async def _run(self, flow: Flow[T], *, locked: bool = False) -> T:
         value: Any = None

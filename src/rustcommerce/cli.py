@@ -37,7 +37,7 @@ def _client(args: argparse.Namespace) -> Client:
     url = args.url or os.environ.get("RUSTCOMMERCE_URL")
     if args.spec:
         return Client(url or "http://localhost", spec=args.spec)
-    return Client(url, auth=_auth(url), ca_file=args.ca_file)
+    return Client(url, auth=_auth(url), ca_file=args.ca_file, strict_tls=not args.no_strict_tls)
 
 
 def _forget_description(client: Client) -> None:
@@ -51,7 +51,7 @@ def _show(code: DeviceCode) -> None:
 
 
 def _login(args: argparse.Namespace) -> None:
-    with Client(args.url, ca_file=args.ca_file) as client:
+    with Client(args.url, ca_file=args.ca_file, strict_tls=not args.no_strict_tls) as client:
         store = KeyringStore(client._core.base_url)
         client._run(device_login(store, _show, client_id=args.client_id))
         _forget_description(client)
@@ -59,7 +59,7 @@ def _login(args: argparse.Namespace) -> None:
 
 
 def _logout(args: argparse.Namespace) -> None:
-    with Client(args.url, ca_file=args.ca_file) as client:
+    with Client(args.url, ca_file=args.ca_file, strict_tls=not args.no_strict_tls) as client:
         _forget_description(client)
         client._run(SessionAuth(KeyringStore(client._core.base_url)).logout())
     print("Signed out.")
@@ -106,6 +106,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         sub.set_defaults(run=run)
         sub.add_argument("--url", help="server address (default: RUSTCOMMERCE_URL)")
         sub.add_argument("--ca-file", help="additional certificate authority")
+        sub.add_argument(
+            "--no-strict-tls",
+            action="store_true",
+            help="accept a certificate that is not strictly well formed (Python 3.13+)",
+        )
         return sub
 
     login = command("login", _login, "sign in as yourself (device grant)")

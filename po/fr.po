@@ -284,6 +284,18 @@ msgstr "5xx"
 msgid "Without an answer, you get a `TransportError`. A name your account does not have raises `UnknownOperation`, and a misspelt argument raises `TypeError` before anything is sent."
 msgstr "Sans réponse, vous obtenez une `TransportError`. Un nom que votre compte n'a pas lève `UnknownOperation`, et un argument mal orthographié lève `TypeError` avant tout envoi."
 
+msgid "Certificates"
+msgstr "Certificats"
+
+msgid "The certificate of the server is always verified, and cannot be switched off. A private authority is added with `ca_file=` (`--ca-file` on the command line)."
+msgstr "Le certificat du serveur est toujours vérifié, et on ne peut pas le désactiver. Une autorité privée s'ajoute avec `ca_file=` (`--ca-file` en ligne de commande)."
+
+msgid "Python 3.13 and later also check that certificates are well formed. An old authority that lacks the `keyCertSign` key usage then fails, and the error says so. The best fix is to issue the authority again. Otherwise `strict_tls=False` (`--no-strict-tls`) relaxes only that check: the chain, the dates and the name of the server are still verified."
+msgstr "Python 3.13 et plus récent vérifie aussi que les certificats sont bien formés. Une ancienne autorité sans l'usage de clé `keyCertSign` échoue alors, et l'erreur le dit. La meilleure solution est de réémettre l'autorité. Sinon `strict_tls=False` (`--no-strict-tls`) n'assouplit que ce contrôle : la chaîne, les dates et le nom du serveur restent vérifiés."
+
+msgid "\"ca.pem\""
+msgstr "\"ca.pem\""
+
 msgid "Retries"
 msgstr "Les nouveaux essais"
 

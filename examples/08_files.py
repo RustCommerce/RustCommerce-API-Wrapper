@@ -1,9 +1,9 @@
 """Send a picture and save an export. WRITES with ``--image``.
 
-    python examples/06_files.py SKU-42                       # export only
-    python examples/06_files.py SKU-42 --image mug.png       # also upload (your account)
+    python examples/08_files.py SKU-42                       # export only
+    python examples/08_files.py SKU-42 --image mug.png       # also upload (your account)
 
-The export needs ``catalog:write``. Uploading is for people: sign in first (example 05).
+The export needs ``catalog:write``. Uploading is for people: sign in first (example 03).
 """
 
 import os

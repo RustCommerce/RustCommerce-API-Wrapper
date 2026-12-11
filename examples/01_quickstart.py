@@ -17,7 +17,7 @@ def main() -> None:
 
         # One request per page, made only when the loop reaches it.
         for product in islice(rc.products.list(per_page=20), 50):
-            print(product.sku, product["name"])
+            print(product.sku or "(no SKU)", product["name"])
 
         page = rc.products.list(per_page=5)
         print(f"{page.total} products, first page holds {len(page.items)}")

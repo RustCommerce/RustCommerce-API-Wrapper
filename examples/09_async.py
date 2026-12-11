@@ -1,6 +1,6 @@
 """Several calls at once with the asynchronous client. Changes nothing.
 
-    python examples/03_async.py
+    python examples/09_async.py
 """
 
 import asyncio
@@ -17,7 +17,7 @@ async def main() -> None:
         async def detail(product_id: str) -> str:
             async with gate:
                 product = await rc.products.get(product_id)
-            return f"{product.sku}: version {product.version}"
+            return f"{product.sku or product.id}: version {product.version}"
 
         for line in await asyncio.gather(*(detail(item.id) for item in first.items)):
             print(line)

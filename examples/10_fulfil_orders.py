@@ -3,7 +3,7 @@
 Needs the ``orders:read_minimised`` and ``orders:fulfil`` scopes. Without ``--apply`` it
 only lists.
 
-    python examples/04_fulfil_orders.py [--apply]
+    python examples/10_fulfil_orders.py [--apply]
 """
 
 import sys

@@ -2,7 +2,7 @@
 
 The client already retries ``429`` and, for safe requests, ``502``-``504``.
 
-    python examples/07_errors.py
+    python examples/11_errors.py
 """
 
 import uuid

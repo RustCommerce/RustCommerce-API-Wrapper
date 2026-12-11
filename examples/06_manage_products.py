@@ -2,7 +2,7 @@
 
 Needs the ``catalog:write`` permission.
 
-    python examples/02_manage_products.py --apply
+    python examples/06_manage_products.py --apply
 """
 
 import sys
