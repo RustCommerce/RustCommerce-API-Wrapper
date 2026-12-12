@@ -3,6 +3,12 @@
 Written by semantic-release from the commit messages: do not edit by hand. See
 [RELEASING.md](RELEASING.md).
 
+## [1.0.1](https://github.com/RustCommerce/RustCommerce-API-Wrapper/compare/v1.0.0...v1.0.1) (2026-12-12)
+
+### Bug Fixes
+
+* **examples:** order the examples as a course and add three ([124ee01](https://github.com/RustCommerce/RustCommerce-API-Wrapper/commit/124ee011fba410f87bae2b907a5d96847aab3a1e))
+
 ## 1.0.0 (2026-12-10)
 
 ### Features
