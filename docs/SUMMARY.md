@@ -2,6 +2,8 @@
 
 [Introduction](introduction.md)
 
+# Using the client
+
 - [Getting started](getting-started.md)
 - [Signing in](authentication.md)
 - [Calling the API](calling.md)

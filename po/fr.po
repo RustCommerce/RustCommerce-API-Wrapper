@@ -17,6 +17,9 @@ msgstr "Sommaire"
 msgid "Introduction"
 msgstr "Introduction"
 
+msgid "Using the client"
+msgstr "Utiliser le client"
+
 msgid "Getting started"
 msgstr "Premiers pas"
 
