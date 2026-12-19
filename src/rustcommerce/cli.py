@@ -7,6 +7,7 @@ import os
 import sys
 from collections.abc import Sequence
 from pathlib import Path
+from typing import TYPE_CHECKING, Any
 
 from . import stubs
 from ._cache import SpecCache
@@ -17,6 +18,9 @@ from .auth.base import Auth
 from .auth.session import CLIENT_ID, DeviceCode, device_login
 from .client import Client
 from .errors import RustCommerceError
+
+if TYPE_CHECKING:
+    from .catalog import Drift
 
 
 def _auth(url: str | None) -> Auth | None:
@@ -97,6 +101,93 @@ def _stubs(args: argparse.Namespace) -> None:
             print(path)
 
 
+def _ask(drifted: list[Drift]) -> list[str]:
+    for item in drifted:
+        print(f"  edited on the server: {_safe(item.kind)} {_safe(item.key)}")
+    answer = input(f"Overwrite these {len(drifted)} with the folder's version? [y/N] ")
+    return [item.key for item in drifted] if answer.strip().lower() in ("y", "yes") else []
+
+
+def _catalog(args: argparse.Namespace) -> None:
+    from . import catalog  # needs PyYAML, which only these commands do
+
+    if args.action == "verify":
+        repository = catalog.load(args.path)
+        print(f"{len(repository.products)} product(s), no problem")
+        return
+    url = args.url or os.environ.get("RUSTCOMMERCE_URL")
+    with Client(
+        url, auth=_auth(url), ca_file=args.ca_file, strict_tls=not args.no_strict_tls
+    ) as client:
+        if args.action == "plan":
+            plan = catalog.plan(client, args.path, only=args.only)
+            _show_taxonomy(plan.taxonomy)
+            for item in plan.drifted:
+                also = ", and changed in the folder" if item.repo_changed else ""
+                print(f"  {_safe(item.key)}: edited on the server{also}")
+            print(
+                f"{len(plan.create)} to create, {len(plan.update)} to update, "
+                f"{len(plan.unchanged)} unchanged, {len(plan.drifted)} edited on the server, "
+                f"{len(plan.absent)} no longer in the folder. Nothing was sent."
+            )
+            return
+        on_drift = args.on_drift or catalog.load(args.path).on_drift
+        if on_drift == "ask" and sys.stdin.isatty():
+            on_drift = _ask
+        report = catalog.push(
+            client,
+            args.path,
+            on_drift=on_drift,
+            only=args.only,
+            dry_run=args.dry_run,
+            media=not args.no_media,
+            resend=args.resend,
+        )
+    _show_taxonomy(report.taxonomy)
+    would = "would be " if report.dry_run else ""
+    print(
+        f"Products: {report.created} {would}created, {report.updated} {would}updated, "
+        f"{report.unchanged} unchanged, {len(report.errors)} refused"
+    )
+    for row in report.skipped_drift:
+        print(f"  {_safe(row.get('sku'))}: edited on the server, left as it is")
+    for row in report.errors:
+        print(f"  {_safe(row.get('sku'))}: {_safe(row.get('message'))}")
+    if not (report.dry_run or args.no_media):
+        print(
+            f"Media: {report.media_added} added, {report.media_changed} changed, "
+            f"{report.files_sent} file(s) sent"
+        )
+    for sku, reason in report.media_failed.items():
+        print(f"  {_safe(sku)}: {_safe(reason)}")
+    if not report.ok:
+        raise RustCommerceError("something was refused")
+    if args.strict and report.left_alone:
+        raise RustCommerceError(f"{report.left_alone} item(s) left as edited on the server")
+
+
+def _safe(value: object) -> str:
+    """What the server sent, without the characters that could drive a terminal."""
+    return "".join(c for c in str(value) if c.isprintable())
+
+
+def _show_taxonomy(report: dict[str, Any] | None) -> None:
+    if report is None:
+        return
+    print(
+        f"Reference data: {report.get('created', 0)} created, {report.get('updated', 0)} "
+        f"updated, {report.get('unchanged', 0)} unchanged, "
+        f"{len(report.get('errors') or [])} refused"
+    )
+    for row in report.get("skipped_drift") or []:
+        fields = ", ".join(map(_safe, row.get("fields") or []))
+        print(f"  {_safe(row.get('kind'))} {_safe(row.get('key'))}: kept ({fields})")
+    for row in report.get("errors") or []:
+        print(
+            f"  {_safe(row.get('kind'))} {_safe(row.get('key'))}: {_safe(row.get('message'))}"
+        )
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="rustcommerce", description=__doc__)
     commands = parser.add_subparsers(required=True)
@@ -124,6 +215,33 @@ def main(argv: Sequence[str] | None = None) -> int:
     stub = command("stubs", _stubs, "generate type stubs for your editor")
     stub.add_argument("--out", default="typings")
     stub.add_argument("--spec", help="read the description from a file")
+
+    group = commands.add_parser("catalog", help="check or push a catalog folder")
+    actions = group.add_subparsers(required=True, dest="action")
+    for name, help_text in (
+        ("verify", "check the folder, without a server"),
+        ("plan", "show what a push would do"),
+        ("push", "send the folder to the server"),
+    ):
+        sub = actions.add_parser(name, help=help_text)
+        sub.set_defaults(run=_catalog)
+        sub.add_argument("path", nargs="?", default=".", help="the catalog folder")
+        if name == "verify":
+            continue
+        sub.add_argument("--url", help="server address (default: RUSTCOMMERCE_URL)")
+        sub.add_argument("--ca-file", help="additional certificate authority")
+        sub.add_argument("--no-strict-tls", action="store_true", help="see `login`")
+        sub.add_argument(
+            "--only", action="append", default=[], metavar="SKU", help="only this product"
+        )
+        if name == "push":
+            sub.add_argument("--dry-run", action="store_true", help="write nothing")
+            sub.add_argument("--on-drift", choices=("skip", "overwrite", "ask"))
+            sub.add_argument("--no-media", action="store_true", help="no pictures or files")
+            sub.add_argument("--resend", action="store_true", help="send unchanged ones too")
+            sub.add_argument(
+                "--strict", action="store_true", help="fail when something was left alone"
+            )
 
     args = parser.parse_args(argv)
     try:

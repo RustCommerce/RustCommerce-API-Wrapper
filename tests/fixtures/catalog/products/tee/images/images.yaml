@@ -1,0 +1,7 @@
+images:
+  - { file: front.png, alt: { "": Front view, fr: Vue de face } }
+variants:
+  - match: { py-color: black }
+    mode: append
+    images:
+      - { file: black.png, alt: Black }

@@ -1,0 +1,4 @@
+sku: PY-MUG
+name: Python mug
+net_prices: { default: 9 }
+vat_rate: 20

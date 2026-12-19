@@ -1,0 +1,6 @@
+brands:
+  - { slug: py-atelier, name: Py Atelier }
+categories:
+  - { slug: py-tops, name: Tops, translations: { fr: Hauts } }
+option_types:
+  - { code: py-color, name: Color, values: [black, white] }

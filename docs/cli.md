@@ -9,6 +9,7 @@
 | `rustcommerce keygen` | Makes a robot key pair |
 | `rustcommerce describe` | Lists the operations, or explains one |
 | `rustcommerce stubs` | Generates types for your editor |
+| `rustcommerce catalog` | Checks and pushes a catalog folder ([Catalog as code](catalog.md)) |
 
 `--url` gives the server, otherwise `RUSTCOMMERCE_URL` does.
 

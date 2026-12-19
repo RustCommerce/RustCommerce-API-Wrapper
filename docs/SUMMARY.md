@@ -8,6 +8,7 @@
 - [Signing in](authentication.md)
 - [Calling the API](calling.md)
 - [Errors and safety](errors.md)
+- [Catalog as code](catalog.md)
 - [Command line and editor support](cli.md)
 
 # Project

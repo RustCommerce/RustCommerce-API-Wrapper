@@ -99,6 +99,17 @@ rustcommerce describe products.get
 
 `help(rc.products.get)` and `dir(rc.products)` work too.
 
+## Catalog as code
+
+Push a catalog folder, the one `rcom catalog` uses:
+
+```sh
+pip install "rustcommerce[catalog]"
+rustcommerce catalog push my-catalog --url https://shop.example.com
+```
+
+See [Catalog as code](https://rustcommerce.github.io/RustCommerce-API-Wrapper/catalog.html).
+
 ## Asynchronous
 
 ```python

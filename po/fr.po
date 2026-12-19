@@ -32,6 +32,9 @@ msgstr "Appeler l'API"
 msgid "Errors and safety"
 msgstr "Erreurs et sécurité"
 
+msgid "Catalog as code"
+msgstr "Catalogue as code"
+
 msgid "Command line and editor support"
 msgstr "Ligne de commande et éditeur"
 
@@ -323,6 +326,15 @@ msgstr "Opérations dépréciées"
 msgid "When the server announces that an operation is going away, the client emits an `ApiDeprecationWarning` with the end date when there is one."
 msgstr "Quand le serveur annonce qu'une opération va disparaître, le client émet un `ApiDeprecationWarning`, avec la date de fin quand il y en a une."
 
+msgid "Push a catalog kept as files, in the format of `rcom catalog`, without installing `rcom`."
+msgstr "Envoyez un catalogue tenu en fichiers, au format de `rcom catalog`, sans installer `rcom`."
+
+msgid "\"rustcommerce[catalog]\""
+msgstr "\"rustcommerce[catalog]\""
+
+msgid "The server must have the catalog routes. The format of the folder is described in the RustCommerce documentation, under \"Catalog as code\"."
+msgstr "Le serveur doit avoir les routes du catalogue. Le format du dossier est décrit dans la documentation de RustCommerce, à « Catalog as code »."
+
 msgid "Command line"
 msgstr "Ligne de commande"
 
@@ -331,6 +343,114 @@ msgstr "Commande"
 
 msgid "What it does"
 msgstr "Ce qu'elle fait"
+
+msgid "`verify`"
+msgstr "`verify`"
+
+msgid "Checks the folder. No server is needed"
+msgstr "Vérifie le dossier, sans serveur"
+
+msgid "`plan`"
+msgstr "`plan`"
+
+msgid "Says what a push would do, and writes nothing"
+msgstr "Dit ce qu'un envoi ferait, sans rien écrire"
+
+msgid "`push`"
+msgstr "`push`"
+
+msgid "Sends the reference data, the products that changed, then their pictures and files"
+msgstr "Envoie les données de référence, les produits modifiés, puis leurs images et fichiers"
+
+msgid "`push` takes `--only SKU` (repeatable), `--dry-run`, `--no-media`, `--resend` (send unchanged products too), `--strict` (fail when something was left alone) and `--on-drift`. You sign in as for any other command, with a robot account or your own."
+msgstr "`push` accepte `--only SKU` (répétable), `--dry-run`, `--no-media`, `--resend` (renvoie aussi les produits inchangés), `--strict` (échoue si quelque chose a été laissé tel quel) et `--on-drift`. La connexion est celle des autres commandes : compte robot ou le vôtre."
+
+msgid "From Python"
+msgstr "Depuis Python"
+
+msgid "\"my-catalog\""
+msgstr "\"my-catalog\""
+
+msgid "A refused product does not stop the others: look at `report.ok`. `catalog.plan(rc, folder)` previews, and `catalog.load(folder)` reads the folder and raises `CatalogError` with every problem found. There is no asynchronous version."
+msgstr "Un produit refusé n'arrête pas les autres : regardez `report.ok`. `catalog.plan(rc, folder)` prévisualise, et `catalog.load(folder)` lit le dossier et lève `CatalogError` avec tous les problèmes trouvés. Il n'y a pas de version asynchrone."
+
+msgid "What the folder may hold"
+msgstr "Ce que le dossier peut contenir"
+
+msgid "The folder is checked before anything is sent, and nothing in it is silently changed. These are refused:"
+msgstr "Le dossier est vérifié avant tout envoi, et rien n'y est modifié en silence. Sont refusés :"
+
+msgid "a key written twice in the same mapping;"
+msgstr "une clé écrite deux fois dans le même mapping ;"
+
+msgid "a number that cannot be kept exactly, such as `12345678901234567.89`: write it in quotes to keep it as text;"
+msgstr "un nombre qui ne peut pas être conservé exactement, comme `12345678901234567.89` : écrivez-le entre guillemets pour le garder comme texte ;"
+
+msgid "a value in an `images.yaml` `match` that is not text: write `size: \"42\"`, not `size: 42`;"
+msgstr "une valeur d'un `match` de `images.yaml` qui n'est pas du texte : écrivez `size: \"42\"`, pas `size: 42` ;"
+
+msgid "an `on_drift` in `catalog.yaml` other than `skip`, `overwrite` or `ask`;"
+msgstr "un `on_drift` de `catalog.yaml` autre que `skip`, `overwrite` ou `ask` ;"
+
+msgid "a `products/` or `taxonomy/` folder that is a link;"
+msgstr "un dossier `products/` ou `taxonomy/` qui est un lien ;"
+
+msgid "a folder with no `catalog.yaml`, `taxonomy/` or `products/`."
+msgstr "un dossier sans `catalog.yaml`, `taxonomy/` ni `products/`."
+
+msgid "A file that changes between the check and the upload is not sent: the next push sends it."
+msgstr "Un fichier qui change entre la vérification et l'envoi n'est pas envoyé : le push suivant l'envoie."
+
+msgid "Edited on the server"
+msgstr "Modifié sur le serveur"
+
+msgid "A product changed in the back-office since the last push is never overwritten silently."
+msgstr "Un produit modifié dans le back-office depuis le dernier envoi n'est jamais écrasé en silence."
+
+msgid "`on_drift`"
+msgstr "`on_drift`"
+
+msgid "What happens"
+msgstr "Ce qui se passe"
+
+msgid "`skip` (default)"
+msgstr "`skip` (par défaut)"
+
+msgid "It is left as it is, and listed in the report"
+msgstr "Il est laissé tel quel et listé dans le rapport"
+
+msgid "`overwrite`"
+msgstr "`overwrite`"
+
+msgid "The folder wins"
+msgstr "Le dossier l'emporte"
+
+msgid "a function"
+msgstr "une fonction"
+
+msgid "It receives the list and answers the keys to overwrite"
+msgstr "Elle reçoit la liste et répond les clés à écraser"
+
+msgid "On the command line, `--on-drift ask`, or `on_drift: ask` in `catalog.yaml`, asks in a terminal; without one, the product is left alone. The server overwrites the reference data all together: it is overwritten only when you accept every item listed."
+msgstr "En ligne de commande, `--on-drift ask`, ou `on_drift: ask` dans `catalog.yaml`, pose la question dans un terminal ; sans terminal, le produit est laissé tel quel. Le serveur écrase les données de référence toutes ensemble : elles ne le sont que si vous acceptez chaque élément listé."
+
+msgid "What it does not do"
+msgstr "Ce qu'il ne fait pas"
+
+msgid "No `pull` and no `resolve`: use `rcom` to write the server's catalog back into files."
+msgstr "Ni `pull` ni `resolve` : utilisez `rcom` pour réécrire le catalogue du serveur dans des fichiers."
+
+msgid "Nothing is removed from the server: no `--prune`. A replaced attachment is the one exception."
+msgstr "Rien n'est retiré du serveur : pas de `--prune`. Seule exception, une pièce jointe remplacée."
+
+msgid "A robot account cannot upload attachments, nor place products in catalogs: the server records which person did it."
+msgstr "Un compte robot ne peut ni envoyer de pièces jointes ni placer des produits dans des catalogues : le serveur enregistre quelle personne l'a fait."
+
+msgid "Using it with rcom"
+msgstr "L'utiliser avec rcom"
+
+msgid "Both tools compare products by the same fingerprint, so you can use one or the other on the same folder and the same server. When the server asks to slow down, the push waits and goes on: many pictures can take several minutes."
+msgstr "Les deux outils comparent les produits par la même empreinte : vous pouvez utiliser l'un ou l'autre sur le même dossier et le même serveur. Quand le serveur demande de ralentir, l'envoi attend puis continue : beaucoup d'images peuvent prendre plusieurs minutes."
 
 msgid "`rustcommerce login`"
 msgstr "`rustcommerce login`"
@@ -361,6 +481,12 @@ msgstr "`rustcommerce stubs`"
 
 msgid "Generates types for your editor"
 msgstr "Génère des types pour votre éditeur"
+
+msgid "`rustcommerce catalog`"
+msgstr "`rustcommerce catalog`"
+
+msgid "Checks and pushes a catalog folder ([Catalog as code](catalog.md))"
+msgstr "Vérifie et envoie un dossier de catalogue ([Catalogue as code](catalog.md))"
 
 msgid "`--url` gives the server, otherwise `RUSTCOMMERCE_URL` does."
 msgstr "`--url` donne le serveur, sinon c'est `RUSTCOMMERCE_URL`."

@@ -28,12 +28,13 @@ Issues = "https://github.com/RustCommerce/RustCommerce-API-Wrapper/issues"
 
 [project.optional-dependencies]
 keyring = ["keyring>=25"]
+catalog = ["pyyaml>=6"]
 
 [project.scripts]
 rustcommerce = "rustcommerce.cli:main"
 
 [dependency-groups]
-dev = ["mypy>=1.11", "pytest>=8", "ruff>=0.6", "keyring>=25"]
+dev = ["mypy>=1.11", "pytest>=8", "ruff>=0.6", "keyring>=25", "pyyaml>=6", "types-pyyaml>=6"]
 
 [tool.hatch.version]
 path = "src/rustcommerce/_version.py"
