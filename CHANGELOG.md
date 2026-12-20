@@ -3,6 +3,12 @@
 Written by semantic-release from the commit messages: do not edit by hand. See
 [RELEASING.md](RELEASING.md).
 
+## [1.0.2](https://github.com/RustCommerce/RustCommerce-API-Wrapper/compare/v1.0.1...v1.0.2) (2026-12-20)
+
+### Bug Fixes
+
+* release under a version PyPI still accepts ([0266144](https://github.com/RustCommerce/RustCommerce-API-Wrapper/commit/0266144f42b93a0bf8396db0e1b683bed036d822))
+
 ## 1.0.0 (2026-12-20)
 
 ### Features
