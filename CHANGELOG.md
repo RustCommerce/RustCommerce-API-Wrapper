@@ -7,6 +7,12 @@ Written by semantic-release from the commit messages: do not edit by hand. See
 
 ### Features
 
+* Python client built from the RustCommerce API description ([834899f](https://github.com/RustCommerce/RustCommerce-API-Wrapper/commit/834899fb1dee9cb0287756c2fa16976456e81c39))
+
+## 1.0.0 (2026-12-20)
+
+### Features
+
 * Python client built from the RustCommerce API description ([b5bed5e](https://github.com/RustCommerce/RustCommerce-API-Wrapper/commit/b5bed5e7f7a0ff82e6af2a7eaa870e06b7d5ad20))
 
 ## [1.0.1](https://github.com/RustCommerce/RustCommerce-API-Wrapper/compare/v1.0.0...v1.0.1) (2026-12-12)
