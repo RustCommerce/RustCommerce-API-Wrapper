@@ -1,0 +1,119 @@
+/* Sidebar: the main chapter groups ("parts" in SUMMARY.md) read as quiet section
+   labels separated by a hairline, and can be folded (docs/assets/sidebar.js).
+   Without JavaScript they stay plain, open headings. Every colour is derived from
+   the mdBook theme variables, so all themes follow.
+   Shared with the Python client docs: edit it in the rustcommerce repository,
+   then copy it by hand to the other repository. */
+.chapter {
+  --part-rule: color-mix(in srgb, var(--sidebar-fg) 12%, transparent);
+  --part-label: color-mix(in srgb, var(--sidebar-fg) 82%, var(--sidebar-bg));
+  /* The theme accent, pulled towards the text colour to stay readable on its tint. */
+  --item-active-fg: color-mix(in srgb, var(--sidebar-active) 20%, var(--sidebar-fg));
+  --item-hover: color-mix(in srgb, var(--sidebar-fg) 6%, transparent);
+  --item-active: color-mix(in srgb, var(--sidebar-active) 13%, transparent);
+  font-size: 0.95em;
+}
+
+/* Part labels */
+.chapter li.part-title {
+  margin: 1.1rem 0 0.35rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--part-rule);
+  color: var(--part-label);
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+.chapter li.part-title .part-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  width: 100%;
+  min-height: 24px;
+  padding: 0.2em 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.chapter li.part-title .part-toggle:hover {
+  color: var(--sidebar-fg);
+}
+.part-toggle .part-label {
+  flex: 1;
+}
+.part-toggle svg {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  opacity: 1;
+}
+.part-toggle[aria-expanded="false"] svg {
+  transform: rotate(-90deg);
+}
+.chapter li.part-folded {
+  display: none;
+}
+
+/* Pages: a soft rounded highlight instead of a colour change alone */
+.chapter li.chapter-item {
+  margin-block-start: 2px;
+}
+.chapter li.chapter-item > .chapter-link-wrapper > a {
+  flex: 1;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+.chapter li.chapter-item > .chapter-link-wrapper > a:hover {
+  background: var(--item-hover);
+  color: var(--sidebar-fg);
+}
+.chapter li.chapter-item > .chapter-link-wrapper > a.active {
+  background: var(--item-active);
+  color: var(--item-active-fg);
+  font-weight: 600;
+}
+
+/* Headings of the current page: a thinner guide line, smaller text */
+.on-this-page {
+  margin-block: 0.4em 0.6em;
+  margin-inline-start: 8px;
+  border-inline-start: 1px solid color-mix(in srgb, var(--sidebar-fg) 18%, transparent);
+  font-size: 0.93em;
+}
+.on-this-page a.header-in-summary {
+  display: block;
+  flex: 1;
+  min-height: 24px;
+  padding-block: 2px;
+}
+/* The heading being read: not by colour alone, and readable on dark themes */
+.chapter a.current-header {
+  color: var(--item-active-fg);
+  font-weight: 600;
+}
+
+.chapter .part-toggle:focus-visible,
+.chapter a:focus-visible {
+  outline: 2px solid var(--item-active-fg);
+  outline-offset: -2px;
+}
+
+@media (pointer: coarse) {
+  .chapter li.chapter-item > .chapter-link-wrapper > a,
+  .chapter li.part-title .part-toggle {
+    padding-block: 9px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .part-toggle svg {
+    transition: transform 0.15s ease;
+  }
+}

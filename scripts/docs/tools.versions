@@ -1,0 +1,21 @@
+# The single source of the documentation tool versions. Read (sourced) by
+# scripts/docs/i18n.sh and scripts/docs/build.sh, which refuse to run with other
+# versions, and installed from here by `scripts/docs/i18n.sh install-tools`, which
+# the CI runs. Plain KEY=VALUE, so it can be sourced by any POSIX shell.
+#
+# Pinned because the extractor decides how a paragraph becomes a message
+# (whitespace, code blocks): another version makes `update` rewrite po/<lang>.po
+# and flag translations fuzzy. To bump: edit this file only, run
+# `scripts/docs/i18n.sh install-tools` then `scripts/docs/i18n.sh update` once, and
+# commit the result.
+MDBOOK_VERSION=0.5.4
+MDBOOK_I18N_HELPERS_VERSION=0.4.0
+
+# GNU gettext (msgmerge, msginit, msgfmt) cannot be installed by cargo, so it is
+# checked, not installed. `update` and `new` write po/<lang>.po and refuse to run
+# with another version: msgmerge's fuzzy matching and header handling differ
+# between releases. (Line wrapping no longer does: the scripts use --no-wrap.)
+# `check` only reads, so it warns on another version instead of failing: the CI
+# runner's package manager decides which one it gets. Windows: winget install
+# mlocati.GetText; macOS: brew install gettext; Debian: build or install that release.
+GETTEXT_VERSION=1.0

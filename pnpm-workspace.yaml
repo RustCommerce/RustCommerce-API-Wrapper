@@ -1,0 +1,6 @@
+packages:
+  - "."
+
+# A package published less than a day ago is not installed (supply-chain protection).
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true

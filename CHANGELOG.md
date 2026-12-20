@@ -1,0 +1,22 @@
+# Changelog
+
+Written by semantic-release from the commit messages: do not edit by hand. See
+[RELEASING.md](RELEASING.md).
+
+## 1.0.0 (2026-12-20)
+
+### Features
+
+* Python client built from the RustCommerce API description ([b5bed5e](https://github.com/RustCommerce/RustCommerce-API-Wrapper/commit/b5bed5e7f7a0ff82e6af2a7eaa870e06b7d5ad20))
+
+## [1.0.1](https://github.com/RustCommerce/RustCommerce-API-Wrapper/compare/v1.0.0...v1.0.1) (2026-12-12)
+
+### Bug Fixes
+
+* **examples:** order the examples as a course and add three ([124ee01](https://github.com/RustCommerce/RustCommerce-API-Wrapper/commit/124ee011fba410f87bae2b907a5d96847aab3a1e))
+
+## 1.0.0 (2026-12-10)
+
+### Features
+
+* Python client built from the RustCommerce API description ([d56e540](https://github.com/RustCommerce/RustCommerce-API-Wrapper/commit/d56e54046b7dba1f6b236603ae6afee70da1dcff))

@@ -1,0 +1,16 @@
+sku: PY-TEE
+name: Python T-shirt
+status: active
+brand_slug: py-atelier
+categories: [{ slug: py-tops, is_primary: true }]
+net_prices: { default: 19.9 }
+vat_rate: 5.5
+# YAML 1.2: these stay text, unlike PyYAML's default.
+short_description: no
+ean: 0012345678905
+sheet_markdown: { file: description.en.md }
+translations:
+  fr: { name: T-shirt Python, sheet_markdown: { file: description.fr.md } }
+variants:
+  axes:
+    py-color: [black, white]
