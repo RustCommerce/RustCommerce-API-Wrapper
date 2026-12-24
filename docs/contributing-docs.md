@@ -6,20 +6,29 @@ in `po/<lang>.po`, never a copy of the Markdown.
 After editing `docs/`, `SECURITY.md` or `RELEASING.md`:
 
 ```sh
-scripts/docs/i18n.sh update
+bash scripts/book.sh update
 ```
 
 Translate the new and changed messages in `po/fr.po`, then check and build:
 
 ```sh
-scripts/docs/i18n.sh check
-scripts/docs/build.sh
+bash scripts/book.sh check
+bash scripts/book.sh build
 ```
 
 The check fails on a missing or outdated translation, and on inline code, link targets, heading
-identifiers or code blocks that differ from the English source. The tools and their versions
-are listed in `scripts/docs/tools.versions`; `scripts/docs/i18n.sh install-tools` installs
-mdBook and its helpers.
+identifiers or code blocks that differ from the English source.
+
+## The shared kit {#kit}
+
+The look of the book, its scripts and the tool versions come from
+[rustcommerce-book-kit](https://github.com/RustCommerce/rustcommerce-book-kit), shared by the
+RustCommerce projects: change them there. `scripts/book.sh` downloads the release pinned in
+`book-kit.lock` into `book-kit/`, which is never committed, and checks its SHA-256. Renovate
+updates the pin.
+
+`bash scripts/book.sh install-tools` installs mdBook and its helpers, and
+`bash scripts/book.sh serve` previews the English book.
 
 ## Publication {#publication}
 

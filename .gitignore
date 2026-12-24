@@ -226,6 +226,7 @@ __marimo__/
 node_modules/
 *.key
 
-# Built documentation
+# Built documentation, and the downloaded mdBook kit (scripts/book.sh)
 book/
+book-kit/
 po/messages.pot

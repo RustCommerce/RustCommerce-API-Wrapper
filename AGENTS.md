@@ -49,9 +49,10 @@ values in `tests/test_catalog.py` were recorded from `rcom`: never change one to
 - The technical docs (`docs/`, an mdBook) are written in **English**; other languages are gettext
   translations in `po/<lang>.po`, never a copy of the Markdown. Workflow, checks and conventions:
   [Contributing to the docs](docs/contributing-docs.md)
-- After editing `docs/`, `SECURITY.md` or `RELEASING.md`: `scripts/docs/i18n.sh update`, translate,
-  then `scripts/docs/i18n.sh check` and `scripts/docs/build.sh`
-- `scripts/docs/` is copied from the RustCommerce repository: avoid changing it here
+- After editing `docs/`, `SECURITY.md` or `RELEASING.md`: `bash scripts/book.sh update`, translate,
+  then `bash scripts/book.sh check` and `bash scripts/book.sh build`
+- The look and the scripts of the book belong to `rustcommerce-book-kit` (pinned in
+  `book-kit.lock`): change them there
 
 ## Commits and releases
 
@@ -69,7 +70,7 @@ uv run ruff check
 uv run mypy
 uv run mypy examples
 uv run pytest
-bash scripts/docs/i18n.sh check
+bash scripts/book.sh check
 ```
 
 - A change of behaviour comes with a test

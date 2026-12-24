@@ -686,8 +686,17 @@ msgstr "Après avoir modifié `docs/`, `SECURITY.md` ou `RELEASING.md` :"
 msgid "Translate the new and changed messages in `po/fr.po`, then check and build:"
 msgstr "Traduisez les messages nouveaux ou modifiés dans `po/fr.po`, puis vérifiez et construisez :"
 
-msgid "The check fails on a missing or outdated translation, and on inline code, link targets, heading identifiers or code blocks that differ from the English source. The tools and their versions are listed in `scripts/docs/tools.versions`; `scripts/docs/i18n.sh install-tools` installs mdBook and its helpers."
-msgstr "La vérification échoue sur une traduction absente ou périmée, et sur du code en ligne, des cibles de liens, des identifiants de titres ou des blocs de code qui diffèrent de la source anglaise. Les outils et leurs versions sont listés dans `scripts/docs/tools.versions` ; `scripts/docs/i18n.sh install-tools` installe mdBook et ses extensions."
+msgid "The check fails on a missing or outdated translation, and on inline code, link targets, heading identifiers or code blocks that differ from the English source."
+msgstr "La vérification échoue sur une traduction absente ou périmée, et sur du code en ligne, des cibles de liens, des identifiants de titres ou des blocs de code qui diffèrent de la source anglaise."
+
+msgid "The shared kit"
+msgstr "Le kit partagé"
+
+msgid "The look of the book, its scripts and the tool versions come from [rustcommerce-book-kit](https://github.com/RustCommerce/rustcommerce-book-kit), shared by the RustCommerce projects: change them there. `scripts/book.sh` downloads the release pinned in `book-kit.lock` into `book-kit/`, which is never committed, and checks its SHA-256. Renovate updates the pin."
+msgstr "L'apparence du livre, ses scripts et les versions des outils viennent de [rustcommerce-book-kit](https://github.com/RustCommerce/rustcommerce-book-kit), partagé par les projets RustCommerce : modifiez-les là-bas. `scripts/book.sh` télécharge dans `book-kit/`, qui n'est jamais commité, la version fixée dans `book-kit.lock`, et vérifie son SHA-256. Renovate met à jour la version fixée."
+
+msgid "`bash scripts/book.sh install-tools` installs mdBook and its helpers, and `bash scripts/book.sh serve` previews the English book."
+msgstr "`bash scripts/book.sh install-tools` installe mdBook et ses extensions, et `bash scripts/book.sh serve` prévisualise le livre en anglais."
 
 msgid "Publication"
 msgstr "Publication"

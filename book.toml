@@ -6,8 +6,6 @@ language = "en"
 src = "docs"
 
 [output.html]
-additional-js = ["docs/assets/lang-switcher.js", "docs/assets/sidebar.js"]
-additional-css = ["docs/assets/sidebar.css", "docs/assets/reading.css"]
 # No "1.2." numbers in the sidebar: the parts of SUMMARY.md give the structure.
 no-section-label = true
 git-repository-url = "https://github.com/RustCommerce/RustCommerce-API-Wrapper"

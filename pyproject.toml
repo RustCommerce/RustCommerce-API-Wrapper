@@ -50,7 +50,6 @@ packages = ["src/rustcommerce"]
 line-length = 100
 target-version = "py311"
 # Copied as is from the RustCommerce repository, to stay easy to update.
-extend-exclude = ["scripts/docs"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "S"]

@@ -4,6 +4,7 @@ Sign in once; the session is kept in the operating system's keyring:
 
     pip install "rustcommerce[keyring]"
     rustcommerce login --url "$RUSTCOMMERCE_URL"
+    rustcommerce login --url "$RUSTCOMMERCE_URL" --no-strict-tls # Only dev mode
     python examples/03_sign_in_as_yourself.py
 """
 

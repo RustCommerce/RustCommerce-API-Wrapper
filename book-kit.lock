@@ -1,0 +1,4 @@
+# Version of rustcommerce-book-kit used by this project, updated by Renovate.
+# renovate: datasource=github-release-attachments depName=RustCommerce/rustcommerce-book-kit
+BOOK_KIT_VERSION=v1.0.0
+BOOK_KIT_SHA256=f2de53eadf30549a5fe1119713a76dcbc79d2114e2a6b772f703f478971e9cda

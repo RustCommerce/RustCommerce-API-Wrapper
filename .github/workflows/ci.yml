@@ -35,5 +35,5 @@ jobs:
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
       # `check` only reads po/*.po: another gettext release only warns.
       - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends gettext
-      - run: bash scripts/docs/i18n.sh install-tools
-      - run: bash scripts/docs/i18n.sh check
+      - run: bash scripts/book.sh install-tools
+      - run: bash scripts/book.sh check
