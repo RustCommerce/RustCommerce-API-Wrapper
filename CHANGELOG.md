@@ -3,6 +3,12 @@
 Written by semantic-release from the commit messages: do not edit by hand. See
 [RELEASING.md](RELEASING.md).
 
+## [1.0.3](https://github.com/RustCommerce/RustCommerce-API-Wrapper/compare/v1.0.2...v1.0.3) (2026-12-24)
+
+### Bug Fixes
+
+* **auth:** read the robot key as the back-office gives it ([5d03e16](https://github.com/RustCommerce/RustCommerce-API-Wrapper/commit/5d03e16d7f4fe1eda44b38d31fe8bf0d70ffc0d1))
+
 ## [1.0.2](https://github.com/RustCommerce/RustCommerce-API-Wrapper/compare/v1.0.1...v1.0.2) (2026-12-20)
 
 ### Bug Fixes
