@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
 import socket
 import ssl
@@ -13,7 +14,15 @@ from typing import Any
 
 import httpx
 import pytest
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+from cryptography.hazmat.primitives.asymmetric.ec import SECP256R1, generate_private_key
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
+from cryptography.hazmat.primitives.serialization import (
+    BestAvailableEncryption,
+    Encoding,
+    NoEncryption,
+    PrivateFormat,
+    PublicFormat,
+)
 
 from rustcommerce import (
     AsyncClient,
@@ -33,7 +42,7 @@ from rustcommerce import (
 )
 from rustcommerce._core import describe
 from rustcommerce._spec import Catalog, Document
-from rustcommerce.auth.base import b64url_decode
+from rustcommerce.auth.base import b64url, b64url_decode
 from rustcommerce.auth.session import device_login
 from rustcommerce.stubs import render
 
@@ -307,6 +316,86 @@ def verify_jwt(token: str, public: str) -> tuple[dict[str, Any], dict[str, Any]]
         b64url_decode(signature), f"{header}.{claims}".encode()
     )
     return json.loads(b64url_decode(header)), json.loads(b64url_decode(claims))
+
+
+def private_bytes(key: Any, encoding: Encoding, password: bytes | None = None) -> bytes:
+    protection = BestAvailableEncryption(password) if password else NoEncryption()
+    data: bytes = key.private_bytes(encoding, PrivateFormat.PKCS8, protection)
+    return data
+
+
+def wrapped(text: str) -> str:
+    return "\n".join(text[i : i + 20] for i in range(0, len(text), 20)) + "\n"
+
+
+@pytest.mark.parametrize(
+    "written",
+    [
+        lambda key: private_bytes(key, Encoding.PEM).decode(),
+        lambda key: base64.b64encode(private_bytes(key, Encoding.DER)).decode(),
+        lambda key: wrapped(base64.b64encode(private_bytes(key, Encoding.DER)).decode()),
+        lambda key: b64url(private_bytes(key, Encoding.DER)),
+        lambda key: b64url(key.private_bytes_raw()) + "\n",
+    ],
+    ids=["pem", "der", "der-wrapped", "der-url", "seed"],
+)
+def test_a_robot_key_is_read_in_each_form(
+    written: Callable[[Ed25519PrivateKey], str], tmp_path: Path
+) -> None:
+    key = Ed25519PrivateKey.generate()
+    public = b64url(key.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw))
+    text = written(key)
+    key_file = tmp_path / "robot.key"
+    key_file.write_text(text, encoding="ascii")
+    env = {"RUSTCOMMERCE_ROBOT_ID": "r", "RUSTCOMMERCE_ROBOT_KID": "k"}
+    for auth in (
+        RobotAuth("r", "k", text),
+        RobotAuth.from_env(env | {"RUSTCOMMERCE_ROBOT_KEY": text}),
+        RobotAuth.from_env(env | {"RUSTCOMMERCE_ROBOT_KEY_FILE": str(key_file)}),
+    ):
+        verify_jwt(auth._jwt({}, {}), public)
+
+
+@pytest.mark.parametrize(
+    "written",
+    [
+        lambda: base64.b64encode(
+            private_bytes(generate_private_key(SECP256R1()), Encoding.DER)
+        ).decode(),
+        lambda: base64.b64encode(
+            private_bytes(Ed25519PrivateKey.generate(), Encoding.DER, b"secret")
+        ).decode(),
+        lambda: base64.b64encode(
+            private_bytes(Ed25519PrivateKey.generate(), Encoding.DER)[:-1]
+        ).decode(),
+        lambda: private_bytes(generate_private_key(SECP256R1()), Encoding.PEM).decode(),
+        lambda: generate_key()[0] + "\N{LATIN SMALL LETTER E WITH ACUTE}",
+    ],
+    ids=["other-algorithm", "encrypted", "truncated", "other-pem", "not-ascii"],
+)
+def test_a_refused_robot_key_is_not_repeated(written: Callable[[], str]) -> None:
+    text = written()
+    with pytest.raises(UsageError) as refused:
+        RobotAuth("r", "k", text)
+    assert str(refused.value) == "the robot key is not an Ed25519 private key"
+    assert refused.value.__context__ is None, "a traceback must not show the cause"
+
+
+def test_a_binary_robot_key_file_is_not_repeated(tmp_path: Path) -> None:
+    key_file = tmp_path / "robot.der"
+    key_file.write_bytes(private_bytes(Ed25519PrivateKey.generate(), Encoding.DER) + b"\xff")
+    env = {"RUSTCOMMERCE_ROBOT_KEY_FILE": str(key_file)}
+    with pytest.raises(UsageError) as refused:
+        RobotAuth.from_env(env)
+    assert str(refused.value) == "the robot key file is not a text file"
+
+
+def test_a_key_given_as_the_key_file_is_not_repeated() -> None:
+    seed, _ = generate_key()
+    with pytest.raises(UsageError) as refused:
+        RobotAuth.from_env({"RUSTCOMMERCE_ROBOT_KEY_FILE": seed})
+    assert str(refused.value).startswith("cannot read the robot key file: ")
+    assert seed not in str(refused.value)
 
 
 def test_a_robot_signs_each_attempt_and_renews_once(tmp_path: Path) -> None:

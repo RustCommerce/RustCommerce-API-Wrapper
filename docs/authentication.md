@@ -10,8 +10,16 @@ never leaves your program.
 auth = RobotAuth(robot_id, key_id, private_key)  # or RobotAuth.from_env()
 ```
 
-`private_key` is the content of the key file, or a PEM key. A robot only sees the operations
-its scopes open, and the server may restrict the addresses it calls from.
+`private_key` is the content of the key file, or the key itself, in one of three forms:
+
+- the base64 of a PKCS#8 DER key, without PEM lines, as the back-office gives it;
+- a PEM (PKCS#8) key;
+- a base64url 32-byte seed, as `rustcommerce keygen` writes it.
+
+`RobotAuth.from_env()` and the command line read the same forms from `RUSTCOMMERCE_ROBOT_KEY`
+or from the file named by `RUSTCOMMERCE_ROBOT_KEY_FILE`. The key must be an unencrypted Ed25519
+key. A robot only sees the operations its scopes open, and the server may restrict the addresses
+it calls from.
 
 ## Your own account {#person}
 
