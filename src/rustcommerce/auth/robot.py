@@ -12,12 +12,14 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlencode
 
+from cryptography.exceptions import UnsupportedAlgorithm
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.serialization import (
     Encoding,
     NoEncryption,
     PrivateFormat,
     PublicFormat,
+    load_der_private_key,
     load_pem_private_key,
 )
 
@@ -43,15 +45,20 @@ def generate_key() -> tuple[str, str]:
 
 
 def _load_key(text: str) -> Ed25519PrivateKey:
-    """A PEM (PKCS#8) key or a base64url 32-byte seed."""
+    """A PEM (PKCS#8) key, the base64 of a PKCS#8 DER key (what the back-office gives), or a
+    base64url 32-byte seed."""
     try:
         if "-----BEGIN" in text:
             key = load_pem_private_key(text.encode(), password=None)
-            if isinstance(key, Ed25519PrivateKey):
-                return key
         else:
-            return Ed25519PrivateKey.from_private_bytes(b64url_decode(text.strip()))
-    except (ValueError, TypeError):
+            # Reads both base64 alphabets; a key copied from a page may be wrapped.
+            data = b64url_decode("".join(text.split()))
+            if len(data) == 32:
+                return Ed25519PrivateKey.from_private_bytes(data)
+            key = load_der_private_key(data, password=None)
+        if isinstance(key, Ed25519PrivateKey):
+            return key
+    except (ValueError, TypeError, UnsupportedAlgorithm):
         pass  # The message below must not repeat any part of the key.
     raise UsageError("the robot key is not an Ed25519 private key")
 
@@ -89,7 +96,12 @@ class RobotAuth(Auth):
         key = env.get("RUSTCOMMERCE_ROBOT_KEY")
         key_file = env.get("RUSTCOMMERCE_ROBOT_KEY_FILE")
         if not key and key_file:
-            key = Path(key_file).read_text(encoding="ascii")
+            try:
+                key = Path(key_file).read_text(encoding="ascii")
+            except UnicodeDecodeError:  # its message would repeat a byte of the file
+                raise UsageError("the robot key file is not a text file") from None
+            except OSError as error:  # its message would repeat a key put here by mistake
+                raise UsageError(f"cannot read the robot key file: {error.strerror}") from None
         robot_id, key_id = env.get("RUSTCOMMERCE_ROBOT_ID"), env.get("RUSTCOMMERCE_ROBOT_KID")
         if not (robot_id and key_id and key):
             raise UsageError(

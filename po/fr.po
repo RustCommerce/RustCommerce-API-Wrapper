@@ -119,8 +119,20 @@ msgstr "`RobotAuth` signe avec une clé Ed25519. Il demande un jeton qui vit cin
 msgid "# or RobotAuth.from_env()\n"
 msgstr "# ou RobotAuth.from_env()\n"
 
-msgid "`private_key` is the content of the key file, or a PEM key. A robot only sees the operations its scopes open, and the server may restrict the addresses it calls from."
-msgstr "`private_key` est le contenu du fichier de clé, ou une clé PEM. Un robot ne voit que les opérations que ses portées ouvrent, et le serveur peut restreindre les adresses depuis lesquelles il appelle."
+msgid "`private_key` is the content of the key file, or the key itself, in one of three forms:"
+msgstr "`private_key` est le contenu du fichier de clé, ou la clé elle-même, sous l'une de ces trois formes :"
+
+msgid "the base64 of a PKCS#8 DER key, without PEM lines, as the back-office gives it;"
+msgstr "le base64 d'une clé PKCS#8 DER, sans les lignes PEM, telle que le back-office la donne ;"
+
+msgid "a PEM (PKCS#8) key;"
+msgstr "une clé PEM (PKCS#8) ;"
+
+msgid "a base64url 32-byte seed, as `rustcommerce keygen` writes it."
+msgstr "une graine de 32 octets en base64url, telle que `rustcommerce keygen` l'écrit."
+
+msgid "`RobotAuth.from_env()` and the command line read the same forms from `RUSTCOMMERCE_ROBOT_KEY` or from the file named by `RUSTCOMMERCE_ROBOT_KEY_FILE`. The key must be an unencrypted Ed25519 key. A robot only sees the operations its scopes open, and the server may restrict the addresses it calls from."
+msgstr "`RobotAuth.from_env()` et la ligne de commande lisent les mêmes formes dans `RUSTCOMMERCE_ROBOT_KEY` ou dans le fichier désigné par `RUSTCOMMERCE_ROBOT_KEY_FILE`. La clé doit être une clé Ed25519 non chiffrée. Un robot ne voit que les opérations que ses portées ouvrent, et le serveur peut restreindre les adresses depuis lesquelles il appelle."
 
 msgid "Your own account"
 msgstr "Votre propre compte"
